@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Aplikasi Todo modern dengan fitur lengkap"
+    />
+    <title>TaskFlow — Todo App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="app-container">
+      <div class="bg-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <div class="logo">
+            <div class="logo-icon">✓</div>
+            <span class="logo-text">Todo Apps</span>
+          </div>
+        </div>
+        <nav class="sidebar-nav">
+          <button class="nav-item active" data-filter="all" id="nav-all">
+            <span class="nav-icon">📋</span><span>Semua Tugas</span>
+            <span class="nav-count" id="count-all">0</span>
+          </button>
+          <button class="nav-item" data-filter="active" id="nav-active">
+            <span class="nav-icon">⏳</span><span>Aktif</span>
+            <span class="nav-count" id="count-active">0</span>
+          </button>
+          <button class="nav-item" data-filter="completed" id="nav-completed">
+            <span class="nav-icon">✅</span><span>Selesai</span>
+            <span class="nav-count" id="count-completed">0</span>
+          </button>
+        </nav>
+        <div class="sidebar-section">
+          <h3 class="section-title">Matakuliah</h3>
+          <button
+            class="nav-item"
+            data-matkul="Propaganda dan Opini Publik"
+            id="nav-prop"
+          >
+            <span class="matkul-dot prop"></span
+            ><span>Propaganda & Opini Publik</span>
+            <span class="nav-count" id="count-prop">0</span>
+          </button>
+          <button
+            class="nav-item"
+            data-matkul="Public Relations Multibudaya"
+            id="nav-prm"
+          >
+            <span class="matkul-dot prm"></span><span>PR Multibudaya</span>
+            <span class="nav-count" id="count-prm">0</span>
+          </button>
+          <button class="nav-item" data-matkul="Manajemen Event" id="nav-event">
+            <span class="matkul-dot event"></span><span>Manajemen Event</span>
+            <span class="nav-count" id="count-event">0</span>
+          </button>
+          <button
+            class="nav-item"
+            data-matkul="Komunikasi Antarpribadi"
+            id="nav-komant"
+          >
+            <span class="matkul-dot komant"></span
+            ><span>Komunikasi Antarpribadi</span>
+            <span class="nav-count" id="count-komant">0</span>
+          </button>
+          <button
+            class="nav-item"
+            data-matkul="Metode Penelitian Kuantitatif Public Relationship"
+            id="nav-metpen"
+          >
+            <span class="matkul-dot metpen"></span
+            ><span>Metpen Kuantitatif PR</span>
+            <span class="nav-count" id="count-metpen">0</span>
+          </button>
+          <button
+            class="nav-item"
+            data-matkul="Public Relations Writing"
+            id="nav-prw"
+          >
+            <span class="matkul-dot prw"></span><span>PR Writing</span>
+            <span class="nav-count" id="count-prw">0</span>
+          </button>
+          <button
+            class="nav-item"
+            data-matkul="Komunikasi Politik"
+            id="nav-kompol"
+          >
+            <span class="matkul-dot kompol"></span
+            ><span>Komunikasi Politik</span>
+            <span class="nav-count" id="count-kompol">0</span>
+          </button>
+          <button
+            class="nav-item"
+            data-matkul="Sistem Politik Indonesia"
+            id="nav-spi"
+          >
+            <span class="matkul-dot spi"></span
+            ><span>Sistem Politik Indonesia</span>
+            <span class="nav-count" id="count-spi">0</span>
+          </button>
+        </div>
+        <div class="sidebar-footer">
+          <div class="stats-card">
+            <div class="stats-progress">
+              <svg class="progress-ring" width="56" height="56">
+                <circle class="progress-ring-bg" cx="28" cy="28" r="24" />
+                <circle
+                  class="progress-ring-fill"
+                  id="progressRing"
+                  cx="28"
+                  cy="28"
+                  r="24"
+                />
+              </svg>
+              <span class="progress-text" id="progressText">0%</span>
+            </div>
+            <div class="stats-info">
+              <span class="stats-label">Progres</span>
+              <span class="stats-detail" id="statsDetail"
+                >0 dari 0 selesai</span
+              >
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <header class="topbar">
+          <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+          <div class="search-container">
+            <span class="search-icon">🔍</span>
+            <input
+              type="text"
+              class="search-input"
+              id="searchInput"
+              placeholder="Cari tugas..."
+            />
+            <kbd class="search-shortcut">Ctrl+K</kbd>
+          </div>
+          <div class="topbar-actions">
+            <button class="sort-btn" id="sortBtn">
+              <span>⇅</span>
+              <span class="sort-label" id="sortLabel">Terbaru</span>
+            </button>
+            <div class="sort-dropdown hidden" id="sortDropdown">
+              <button class="sort-option active" data-sort="newest">
+                Terbaru
+              </button>
+              <button class="sort-option" data-sort="oldest">Terlama</button>
+              <button class="sort-option" data-sort="matkul">Matakuliah</button>
+              <button class="sort-option" data-sort="alphabetical">A-Z</button>
+            </div>
+          </div>
+        </header>
+
+        <div class="content-area">
+          <div class="content-header">
+            <h1 id="pageTitle">Semua Tugas</h1>
+            <p class="content-subtitle" id="pageSubtitle">
+              Kelola semua tugas Anda
+            </p>
+          </div>
+
+          <!-- Add Task -->
+          <div class="add-task-container" id="addTaskContainer">
+            <button class="add-task-trigger" id="addTaskTrigger">
+              <span class="plus-icon">+</span>
+              <span>Tambah tugas baru...</span>
+            </button>
+            <form class="add-task-form hidden" id="addTaskForm">
+              <div class="form-row">
+                <input
+                  type="text"
+                  class="task-title-input"
+                  id="taskTitleInput"
+                  placeholder="Judul tugas"
+                  required
+                  autocomplete="off"
+                />
+              </div>
+              <div class="form-row">
+                <textarea
+                  class="task-desc-input"
+                  id="taskDescInput"
+                  placeholder="Deskripsi (opsional)"
+                  rows="2"
+                ></textarea>
+              </div>
+              <div class="form-options">
+                <div class="form-option">
+                  <label for="taskMatkul">Matakuliah</label>
+                  <select id="taskMatkul" class="form-select">
+                    <option value="Propaganda dan Opini Publik">
+                      Propaganda dan Opini Publik
+                    </option>
+                    <option value="Public Relations Multibudaya">
+                      Public Relations Multibudaya
+                    </option>
+                    <option value="Manajemen Event">Manajemen Event</option>
+                    <option value="Komunikasi Antarpribadi">
+                      Komunikasi Antarpribadi
+                    </option>
+                    <option
+                      value="Metode Penelitian Kuantitatif Public Relationship"
+                    >
+                      Metpen Kuantitatif PR
+                    </option>
+                    <option value="Public Relations Writing">
+                      Public Relations Writing
+                    </option>
+                    <option value="Komunikasi Politik">
+                      Komunikasi Politik
+                    </option>
+                    <option value="Sistem Politik Indonesia">
+                      Sistem Politik Indonesia
+                    </option>
+                  </select>
+                </div>
+                <div class="form-option">
+                  <label for="taskCategory">Jenis Tugas</label>
+                  <select id="taskCategory" class="form-select">
+                    <option value="Tugas">Tugas</option>
+                    <option value="Praktikum">Praktikum</option>
+                    <option value="Quiz">Quiz</option>
+                    <option value="UTS">UTS</option>
+                    <option value="UAS">UAS</option>
+                    <option value="Proyek">Proyek</option>
+                  </select>
+                </div>
+                <div class="form-option">
+                  <label for="taskDueDate">Tenggat</label>
+                  <input type="date" id="taskDueDate" class="form-input" />
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="button" class="btn btn-ghost" id="cancelTaskBtn">
+                  Batal
+                </button>
+                <button
+                  type="submit"
+                  class="btn btn-primary"
+                  id="submitTaskBtn"
+                >
+                  + Tambah Tugas
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="task-list" id="taskList"></div>
+
+          <div class="empty-state hidden" id="emptyState">
+            <div class="empty-illustration">
+              <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
+                <circle
+                  cx="60"
+                  cy="60"
+                  r="50"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  opacity="0.15"
+                />
+                <path
+                  d="M45 60L55 70L75 50"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  opacity="0.3"
+                />
+              </svg>
+            </div>
+            <h2 class="empty-title" id="emptyTitle">Belum ada tugas</h2>
+            <p class="empty-desc" id="emptyDesc">
+              Mulai dengan menambahkan tugas baru di atas
+            </p>
+          </div>
+        </div>
+      </main>
+
+      <!-- Edit Modal -->
+      <div class="modal-overlay hidden" id="editModal">
+        <div class="modal">
+          <div class="modal-header">
+            <h2>Edit Tugas</h2>
+            <button class="modal-close" id="closeEditModal">✕</button>
+          </div>
+          <form id="editTaskForm">
+            <input type="hidden" id="editTaskId" />
+            <div class="form-row">
+              <label for="editTitle">Judul</label>
+              <input
+                type="text"
+                class="form-input-full"
+                id="editTitle"
+                required
+                autocomplete="off"
+              />
+            </div>
+            <div class="form-row">
+              <label for="editDesc">Deskripsi</label>
+              <textarea
+                class="form-input-full"
+                id="editDesc"
+                rows="3"
+              ></textarea>
+            </div>
+            <div class="form-options">
+              <div class="form-option">
+                <label for="editMatkul">Matakuliah</label>
+                <select id="editMatkul" class="form-select">
+                  <option value="Propaganda dan Opini Publik">
+                    Propaganda dan Opini Publik
+                  </option>
+                  <option value="Public Relations Multibudaya">
+                    Public Relations Multibudaya
+                  </option>
+                  <option value="Manajemen Event">Manajemen Event</option>
+                  <option value="Komunikasi Antarpribadi">
+                    Komunikasi Antarpribadi
+                  </option>
+                  <option
+                    value="Metode Penelitian Kuantitatif Public Relationship"
+                  >
+                    Metpen Kuantitatif PR
+                  </option>
+                  <option value="Public Relations Writing">
+                    Public Relations Writing
+                  </option>
+                  <option value="Komunikasi Politik">Komunikasi Politik</option>
+                  <option value="Sistem Politik Indonesia">
+                    Sistem Politik Indonesia
+                  </option>
+                </select>
+              </div>
+              <div class="form-option">
+                <label for="editCategory">Jenis Tugas</label>
+                <select id="editCategory" class="form-select">
+                  <option value="Tugas">Tugas</option>
+                  <option value="Praktikum">Praktikum</option>
+                  <option value="Quiz">Quiz</option>
+                  <option value="UTS">UTS</option>
+                  <option value="UAS">UAS</option>
+                  <option value="Proyek">Proyek</option>
+                </select>
+              </div>
+              <div class="form-option">
+                <label for="editDueDate">Tenggat</label>
+                <input type="date" id="editDueDate" class="form-input" />
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="btn btn-ghost" id="cancelEditBtn">
+                Batal
+              </button>
+              <button type="submit" class="btn btn-primary">💾 Simpan</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Delete Modal -->
+      <div class="modal-overlay hidden" id="deleteModal">
+        <div class="modal modal-sm">
+          <div class="modal-header">
+            <h2>Hapus Tugas</h2>
+            <button class="modal-close" id="closeDeleteModal">✕</button>
+          </div>
+          <div class="modal-body">
+            <div class="delete-icon">🗑️</div>
+            <p>Yakin ingin menghapus <strong id="deleteTaskName"></strong>?</p>
+            <p class="delete-warning">Tindakan ini tidak dapat dibatalkan.</p>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-ghost" id="cancelDeleteBtn">
+              Batal
+            </button>
+            <button type="button" class="btn btn-danger" id="confirmDeleteBtn">
+              🗑️ Hapus
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="toast-container" id="toastContainer"></div>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
